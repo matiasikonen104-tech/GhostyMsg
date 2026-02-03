@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="sv">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>GhostyMsg — Anonyma chattrum (Ingen registrering, ingen historik)</title>
+  <meta name="description"
+    content="Anonyma chattrum som försvinner. Skapa en tillfällig rumslänk med ett klick. Krypterat under överföring. Ingen registrering. Inga användarnamn. Ingen historik." />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+  <link rel="canonical" href="https://ghostymsg.com/sv/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GhostyMsg" />
+  <meta property="og:title" content="GhostyMsg — Anonyma chattrum. Ingen historik." />
+  <meta property="og:description"
+    content="Anonyma chattrum som försvinner. Skapa rumslänk med ett klick. Krypterat under överföring. Ingen registrering." />
+  <meta property="og:url" content="https://ghostymsg.com/sv/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GhostyMsg — Anonyma chattrum. Ingen historik." />
+  <meta name="twitter:description"
+    content="Anonyma chattrum som försvinner. Skapa rumslänk med ett klick. Krypterat under överföring. Ingen registrering." />
+
+  <link rel="preload" as="image" href="../logo2.png" imagesrcset="../logo2.png"
+    imagesizes="(max-width: 980px) 60vw, 460px" />
+
+  <link rel="stylesheet" href="../../css/index.css" />
+  <link rel="stylesheet" href="../../css/shared.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Hoppa till innehåll</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Primär">
+        <a href="index.html" class="brand" aria-label="GhostyMsg hem">GHOSTYMSG</a>
+
+        <div class="nav-links">
+          <a href="../app.html">Chatt</a>
+          <a href="blog.html">Blogg</a>
+          <a href="security.html">Säkerhet</a>
+          <a href="donate.html">Donera</a>
+          <a href="help.html">Hjälp</a>
+
+          <div class="nav-utils">
+
+            <a href="#" class="util-item tor-link" aria-label="Besök .onion-sidan">
+              <span class="util-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                  <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />
+                  <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                  <path d="M12 2v20" />
+                </svg>
+              </span>
+              <span class="util-text">Onion</span>
+            </a>
+
+            <div class="lang" data-lang>
+              <button class="util-item lang-btn" type="button" id="langBtn" aria-label="Välj språk"
+                aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu">
+                <span class="util-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                  </svg>
+                </span>
+                <span class="util-text">SV</span>
+                <span class="lang-caret" aria-hidden="true"></span>
+              </button>
+
+              <div class="lang-menu" id="langMenu" role="menu" aria-label="Språk" hidden>
+                <a class="lang-item" role="menuitem" href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+                <a class="lang-item" role="menuitem" href="index.html" lang="sv" hreflang="sv" aria-label="Svenska">SV</a>
+              </div>
+            </div>
+            </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="hero" aria-label="GhostyMsg landningssida">
+    <div class="container">
+      <div class="hero-rail">
+        <div class="hero-grid">
+          <section class="hero-left" aria-label="Introduktion">
+            <div class="hero-stack">
+              <h1 class="hero-title" id="heroTitle" data-text="Det som händer här, försvinner.">
+                Det som händer här, försvinner.
+              </h1>
+
+              <div class="cta-stack" aria-label="Gå in i GhostyMsg">
+                <button class="ghost-button" id="enterRoomBtn" type="button">
+                  GÅ IN I RUM
+                </button>
+
+                <div class="hero-sub" aria-label="Produktprinciper">
+                  <p>Anonyma chattrum.</p>
+                  <p>Krypterat under överföring.</p>
+                  <p>Ingen registrering. Ingen historik.</p>
+                </div>
+              </div>
+            </div>
+
+            <article class="seo-block" aria-label="Vad är GhostyMsg">
+              <h2 class="seo-title">Anonym chatt. Byggd för att försvinna.</h2>
+              <p class="seo-text">
+                GhostyMsg är ett anonymt chattrum du öppnar med en länk. Inga konton. Inga användarnamn. Inga profiler.
+              </p>
+              <p class="seo-text">
+                Meddelanden arkiveras inte. Rum är tillfälliga av design. När rummet stängs är chatten borta.
+              </p>
+            </article>
+          </section>
+
+          <aside class="hero-right" aria-label="Varumärke">
+            <figure class="hero-logo-stack">
+              <img class="hero-logo" src="../logo2.png" alt="GhostyMsg logotyp" width="920" height="920" decoding="async"
+                loading="eager" />
+              <figcaption class="hero-wordmark">GHOSTYMSG</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="docs-section" aria-label="Hur det fungerar">
+    <div class="container">
+      <div class="docs-rail">
+        <div class="docs-grid">
+          <div class="docs-left">
+            <h2 class="docs-title">Hur det fungerar</h2>
+
+            <div class="docs-copy">
+              <p>
+                Öppna ett rum. Dela länken. Prata en stund.
+              </p>
+              <p>
+                Ingen registrering. Inga namn. Ingen inkorg. Stäng fliken, och rummet går vidare.
+              </p>
+
+              <div class="docs-points" role="list">
+                <div class="docs-point" role="listitem">
+                  <div class="docs-point-k">Krypterat</div>
+                  <div class="docs-point-v">Trafik krypteras under överföring. Rummet är privat för personerna inuti.</div>
+                </div>
+                <div class="docs-point" role="listitem">
+                  <div class="docs-point-k">Ingen historik</div>
+                  <div class="docs-point-v">Inga arkiv av design. När det är borta, är det borta.</div>
+                </div>
+                <div class="docs-point" role="listitem">
+                  <div class="docs-point-k">Tillfälligt</div>
+                  <div class="docs-point-v">Rum går ut automatiskt. Ett rum är ett ögonblick, inte ett flöde.</div>
+                </div>
+                <div class="docs-point" role="listitem">
+                  <div class="docs-point-k">En länk</div>
+                  <div class="docs-point-v">En enkel rumslänk. Inget att installera.</div>
+                </div>
+              </div>
+
+              <p class="docs-note">
+                Anonyma chattrum, utan konton eller historik.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-right" aria-label="Principer">
+            <div class="docs-cards" role="list">
+
+              <article class="docs-card" role="listitem">
+                <div class="docs-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M7.5 11V9.2A4.5 4.5 0 0 1 12 4.7a4.5 4.5 0 0 1 4.5 4.5V11" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M7.2 11h9.6a2 2 0 0 1 2 2v5.2a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M12 14.2v2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.45" />
+                  </svg>
+                </div>
+                <h3 class="docs-card-title">Krypterat vid överföring</h3>
+                <p class="docs-card-text">Ett anonymt chattrum med krypterad trafik. Privat för personerna i rummet.
+                </p>
+              </article>
+
+              <article class="docs-card" role="listitem">
+                <div class="docs-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6.5 8.2c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2S15 6 12 6 6.5 7 6.5 8.2Z"
+                      stroke="currentColor" stroke-width="1.6" opacity="0.8" />
+                    <path d="M6.5 8.2V12c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V8.2" stroke="currentColor"
+                      stroke-width="1.6" opacity="0.6" />
+                    <path d="M6.5 12v3.8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V12" stroke="currentColor"
+                      stroke-width="1.6" opacity="0.35" />
+                    <path d="M8.2 8.6l7.6 7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.30" />
+                  </svg>
+                </div>
+                <h3 class="docs-card-title">Ingen historik</h3>
+                <p class="docs-card-text">Inga arkiv. Ingen meddelandehistorik. Rummet sparar inget register.</p>
+              </article>
+
+              <article class="docs-card" role="listitem">
+                <div class="docs-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6.5 7.5h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M7.4 10.2h9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.35" />
+                    <path d="M8.3 13.2h4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.55" />
+                    <path d="M16.8 13.2h0.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.22" />
+                    <path d="M18.4 6.6l1.2-1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      opacity="0.25" />
+                  </svg>
+                </div>
+                <h3 class="docs-card-title">Tillfälliga rum</h3>
+                <p class="docs-card-text">Rum går ut automatiskt. Ett rum är för nuet, inte för senare.</p>
+              </article>
+
+              <article class="docs-card" role="listitem">
+                <div class="docs-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M7.2 10.2a5.8 5.8 0 0 1 9.6-1.9" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" />
+                    <path d="M16.8 8.3V5.8h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                    <path d="M16.8 13.8a5.8 5.8 0 0 1-9.6 1.9" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" opacity="0.75" />
+                    <path d="M7.2 15.7v2.5H4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                      stroke-linejoin="round" opacity="0.75" />
+                  </svg>
+                </div>
+                <h3 class="docs-card-title">Ingen registrering</h3>
+                <p class="docs-card-text">Inga användarnamn. Inga profiler. Bara en kort närvaro i ett anonymt chattrum.
+                </p>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quiet-section" aria-label="Detaljer">
+    <div class="container">
+      <div class="quiet-rail">
+        <div class="quiet-grid">
+
+          <div class="quiet-block" aria-label="FAQ">
+            <h2 class="quiet-title">Noteringar</h2>
+            <div class="quiet-copy">
+              <p><strong>Identitet:</strong> ingen. Ett rum frågar inte vem du är.</p>
+              <p><strong>Transport:</strong> krypterat under överföring.</p>
+              <p><strong>Lagring:</strong> designat utan arkiv.</p>
+              <p><strong>Avslut:</strong> rum går ut när ögonblicket passerat.</p>
+            </div>
+          </div>
+
+          <div class="quiet-block" aria-label="Läsning">
+            <h2 class="quiet-title">Läsning</h2>
+            <nav class="quiet-links" aria-label="Senaste inläggen">
+              <a href="post.html?slug=ephemeral-by-design">Flyktig av design</a>
+              <a href="post.html?slug=rooms-are-not-topics">Ett rum är inte ett ämne</a>
+              <a href="post.html?slug=security-without-accounts">Säkerhet utan konton</a>
+            </nav>
+            <div class="quiet-meta">
+              <a href="blog.html" class="quiet-more">Öppna blogg →</a>
+            </div>
+          </div>
+
+          <div class="quiet-block" aria-label="Säkerhetsöversikt">
+            <h2 class="quiet-title">Säkerhet</h2>
+            <div class="quiet-copy">
+              <p>Designat för anonymitet genom avsaknad.</p>
+              <p>Inga beständiga identifierare. Inget meddelandearkiv.</p>
+              <p>Säkerhet kommer från vad som inte samlas in.</p>
+            </div>
+            <div class="quiet-meta">
+              <a href="security.html" class="quiet-more">Läs om säkerhet →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" aria-label="Sidfot">
+    <div class="container">
+      <nav class="footer-links" aria-label="Sekundär">
+        <a href="blog.html">Blogg</a>
+        <a href="security.html">Säkerhet</a>
+        <a href="help.html">Hjälp</a>
+        <a href="donate.html">Donera</a>
+      </nav>
+      <p class="footer-note">Rum går ut. Meddelanden bleknar.</p>
+    </div>
+  </footer>
+  <script src="../js/index.js" defer></script>
+</body>
+
+</html>

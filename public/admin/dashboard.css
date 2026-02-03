@@ -1,0 +1,284 @@
+:root {
+    --bg-app: #0A0A0A;
+    --bg-panel: #111111;
+    --border: #262626;
+    --border-highlight: #444444;
+    --text-main: #E0E0E0;
+    --text-dim: #666666;
+    --accent-red: #ff3333;
+    --accent-green: #33ff00;
+    
+    --rail-width: 280px; /* Bredd på vänstermenyn */
+    --font-mono: "Courier New", Courier, monospace;
+    --font-ui: "Inter", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+}
+
+/* RAIL LAYOUT GRID */
+.rail-grid {
+    display: grid;
+    grid-template-columns: var(--rail-width) 1fr;
+    min-height: 100vh;
+}
+
+/* LEFT RAIL */
+.rail-left {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed; /* Fixerad meny */
+    width: var(--rail-width);
+    height: 100vh;
+}
+
+.brand {
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    font-weight: bold;
+    margin-bottom: 3rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    background: var(--border);
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--text-dim);
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.menu a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.menu a:hover, .menu a.active {
+    color: var(--text-main);
+    padding-left: 5px; /* Liten indikation */
+}
+
+.exit-link {
+    margin-top: 2rem;
+    font-size: 0.8rem !important;
+    opacity: 0.5;
+}
+
+.system-status {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-bottom: 5px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #333;
+}
+.status-dot.green { background: var(--accent-green); box-shadow: 0 0 5px rgba(51,255,0,0.2); }
+
+/* RIGHT RAIL (CONTENT) */
+.rail-right {
+    grid-column: 2; /* Lägger sig till höger */
+    padding: 2rem 3rem;
+}
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+h1 { font-size: 1.5rem; font-weight: normal; letter-spacing: -0.02em; }
+.timestamp { font-family: var(--font-mono); color: var(--text-dim); }
+
+/* DASH GRID */
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+/* CARDS COMMON */
+.card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+}
+
+.card-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+/* STAT CARDS */
+.stat-card {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.big-number {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    color: var(--text-main);
+}
+.error-text { color: var(--text-dim); } /* Inte röd, för att hålla det lugnt */
+
+.stat-meta {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+/* GRAPH CARD */
+.graph-card {
+    grid-column: span 3; /* Full bredd */
+    height: 250px;
+    position: relative;
+    padding: 0; /* Canvas fyller hela */
+    overflow: hidden;
+}
+
+.card-top {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.live-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    background: rgba(51,255,0,0.1);
+    color: var(--accent-green);
+    padding: 2px 6px;
+    border-radius: 2px;
+}
+
+canvas { width: 100%; height: 100%; display: block; }
+
+/* DEFENSE CONTROLS */
+.defense-card { grid-column: span 2; }
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.cyber-slider {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+}
+.cyber-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--text-main);
+    border: 2px solid var(--bg-app);
+    cursor: pointer;
+}
+
+.slider-value {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--accent-green);
+}
+
+.defense-desc {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+/* CANARY & PANIC */
+.canary-card { grid-column: span 1; }
+.canary-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+}
+.canary-status { color: var(--accent-green); font-size: 0.8rem; border: 1px solid var(--accent-green); padding: 2px 6px; }
+
+.panic-card { grid-column: span 3; border-color: #331111; background: #0f0a0a; }
+.panic-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 1rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+}
+.panic-btn:hover {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+    background: rgba(255, 51, 51, 0.05);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .rail-grid { grid-template-columns: 1fr; }
+    .rail-left { position: relative; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 1rem; }
+    .menu { flex-direction: row; overflow-x: auto; gap: 1rem; }
+    .rail-right { grid-column: 1; padding: 1rem; }
+    .dash-grid { grid-template-columns: 1fr; }
+    .graph-card, .defense-card, .panic-card, .canary-card { grid-column: span 1; }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostyMsg — Admin Node</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="rail-grid">
+        
+        <nav class="rail-left">
+            <div class="brand">GHOSTYMSG <span class="badge">ADMIN</span></div>
+            
+            <div class="menu">
+                <a href="#" class="active">Defense Grid</a>
+                <a href="#">Node Health</a>
+                <a href="#">Traffic Entropy</a>
+                <a href="index.html" class="exit-link">← Exit System</a>
+            </div>
+
+            <div class="system-status">
+                <div class="status-row">
+                    <span class="status-dot green"></span>
+                    <span>NO LOGS DETECTED</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-dot green"></span>
+                    <span>RAM VOLATILE</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="rail-right">
+            
+            <header class="dash-header">
+                <h1>System Overview</h1>
+                <div class="timestamp" id="utc-clock">00:00:00 UTC</div>
+            </header>
+
+            <div class="dash-grid">
+
+                <div class="card stat-card">
+                    <div class="card-label">ACTIVE SOCKETS</div>
+                    <div class="big-number" id="sockets-count">0</div>
+                    <div class="stat-meta">Ephemeral connections</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="card-label">MEMORY USAGE</div>
+                    <div class="big-number" id="ram-count">0%</div>
+                    <div class="stat-meta">Clears on reboot</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="card-label">DROPPED (SPAM)</div>
+                    <div class="big-number error-text" id="dropped-count">0</div>
+                    <div class="stat-meta">Rate limit triggers</div>
+                </div>
+
+                <div class="card graph-card">
+                    <div class="card-top">
+                        <div class="card-label">TRAFFIC ENTROPY (BANDWIDTH ONLY)</div>
+                        <div class="live-badge">LIVE</div>
+                    </div>
+                    <canvas id="trafficCanvas"></canvas>
+                </div>
+
+                <div class="card defense-card">
+                    <div class="card-label">PROOF-OF-WORK DIFFICULTY (BOT DEFENSE)</div>
+                    
+                    <div class="slider-container">
+                        <input type="range" min="1" max="5" value="1" class="cyber-slider" id="pow-slider">
+                        <div class="slider-value">LEVEL <span id="pow-value">1</span></div>
+                    </div>
+                    
+                    <p class="defense-desc" id="pow-desc">
+                        Level 1: No delay. Standard entry.
+                    </p>
+                </div>
+
+                <div class="card canary-card">
+                    <div class="card-label">DISK WRITE CANARY</div>
+                    <div class="canary-display">
+                        <span class="canary-val" id="disk-write">0 KB/s</span>
+                        <span class="canary-status">SAFE</span>
+                    </div>
+                    <p class="stat-meta">Should always be zero. If >0, data is being written.</p>
+                </div>
+
+                <div class="card panic-card">
+                    <div class="card-label">EMERGENCY PROTOCOLS</div>
+                    <button class="panic-btn" id="panicBtn" type="button">
+                        <span class="panic-icon">⚠️</span>
+                        PURGE ALL SOCKETS
+                    </button>
+                    <p class="stat-meta">Disconnects everyone. Resets RAM. No data saved.</p>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

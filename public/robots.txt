@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Block admin / internal tools
+Disallow: /admin/
+Disallow: /server/
+Disallow: /server.js
+Disallow: /server.py
+
+# Block raw data / config
+Disallow: /*.json$
+
+# Sitemap
+Sitemap: https://ghostymsg.com/sitemap.xml

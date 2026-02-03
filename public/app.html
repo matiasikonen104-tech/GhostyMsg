@@ -1,0 +1,207 @@
+<!-- public/app.html (CREATE-ONLY, PRIVATE INVITE ROOMS + NICKNAME) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <title>GhostyMsg — App</title>
+  <meta name="description" content="Ephemeral private rooms. No history. Invite link + password." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/app.css?v=create-only-nick-1" />
+</head>
+
+<body>
+  <div class="app">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="room-header">
+          <div class="room-name" id="sidebarRoomName">Create</div>
+          <div class="room-meta" id="sidebarRoomMeta">
+            <div>Invite-only rooms</div>
+            <div>Share a link + password</div>
+          </div>
+        </div>
+
+        <!-- Create-only: no Explore tab -->
+        <nav class="sidebar-tabs" aria-label="Primary">
+          <button class="tab is-active" type="button" data-tab="create">
+            <img src="icons/outline/plus.svg" alt="" />
+            <span>Create</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-view">
+          <div class="create-view" id="createView">
+            <div class="create-panel">
+              <div class="create-title">Create private room link</div>
+              <div class="create-meta">Ephemeral. No history. Invite + password.</div>
+
+              <div class="create-section">
+                <div class="create-label">Room name</div>
+                <input id="roomNameInput" class="create-input" type="text" placeholder="Auto-generated if empty" maxlength="32" autocomplete="off" />
+              </div>
+
+              <div class="create-section">
+                <div class="create-label">Your nickname</div>
+                <input id="nickInput" class="create-input" type="text" placeholder="3–18 chars (letters/numbers)" maxlength="18" autocomplete="off" />
+                <div class="create-note">Shown to others in the room (stored only on your device).</div>
+              </div>
+
+              <!-- Private-only: password is always required -->
+              <div class="create-section" id="privatePasswordSection">
+                <div class="create-label">Password</div>
+                <div class="input-row">
+                  <input id="privatePasswordInput" class="create-input" type="password" placeholder="Required" autocomplete="new-password" />
+                  <button class="icon-btn" id="toggleCreatePassword" type="button" aria-label="Show password">
+                    <img src="icons/outline/eye.svg" alt="" />
+                  </button>
+                </div>
+                <div class="create-note" id="privatePasswordNote">Required. Share it separately from the link.</div>
+              </div>
+
+              <div class="create-section" id="privateLinkSection" hidden>
+                <div class="create-label">Invite link</div>
+                <div class="input-row">
+                  <input id="privateLinkInput" class="create-input" type="text" readonly />
+                  <button class="icon-btn" id="copyPrivateLinkBtn" type="button" aria-label="Copy link"><img src="icons/outline/clipboard-document.svg" alt="" /></button>
+                </div>
+
+                <div class="create-actions-row">
+                  <button class="create-primary" id="regenerateLinkBtn" type="button">Regenerate link</button>
+                </div>
+
+                <div class="create-note" id="privateLinkNote">
+                  Share this link. They will be asked for the password before joining.
+                </div>
+              </div>
+
+              <div class="create-section">
+                <div class="create-label">Expiration</div>
+                <div class="expiry-chips" id="expiryChips">
+                  <button type="button" class="chip is-active" data-exp-min="1440">24h</button>
+                  <button type="button" class="chip" data-exp-min="360">6h</button>
+                  <button type="button" class="chip" data-exp-min="60">1h</button>
+                  <button type="button" class="chip" data-exp-min="30">30m</button>
+                  <button type="button" class="chip" data-exp-min="5">5m</button>
+                </div>
+              </div>
+
+              <div class="create-section">
+                <label class="create-check">
+                  <input type="checkbox" id="torToggle" />
+                  <span>Tor network (Simulated)</span>
+                </label>
+              </div>
+
+              <div class="spacer-20"></div>
+              <button class="create-primary" id="openRoomBtn" type="button">Create link</button>
+            </div>
+          </div>
+
+          <!-- Join view (invite link) -->
+          <div class="join-view" id="joinView" hidden>
+            <div class="create-panel join-ghosty">
+              <div class="join-pill">Invite</div>
+              <div class="create-title">Locked Room</div>
+              <div class="create-meta">Choose a nickname + enter password to join.</div>
+
+              <div class="join-roomcard">
+                <div class="join-roomname" id="joinRoomName">...</div>
+                <div class="join-roommeta" id="joinRoomMeta">...</div>
+              </div>
+
+              <div class="create-section">
+                <div class="create-label">Your nickname</div>
+                <input id="joinNickInput" class="create-input" type="text" placeholder="3–18 chars" maxlength="18" autocomplete="off" />
+              </div>
+
+              <div class="create-section">
+                <div class="input-row">
+                  <input id="joinPasswordInput" class="create-input" type="password" placeholder="Password" />
+                  <button class="icon-btn" id="toggleJoinPassword" type="button" aria-label="Show password">
+                    <img src="icons/outline/eye.svg" alt="" />
+                  </button>
+                </div>
+                <div class="create-note" id="joinHint">Required.</div>
+                <div class="join-warning">This room is ephemeral. Wrong passwords leave no trace.</div>
+              </div>
+
+              <button class="create-primary" id="joinRoomBtn" type="button" disabled>Join</button>
+              <button class="join-cancel" id="joinCancelBtn" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-sheet" id="sidebarSheet" aria-hidden="true">
+          <div>
+            <div class="sheet-title" id="sheetTitle">Title</div>
+            <button class="sheet-close" id="sheetClose" type="button" aria-label="Close sheet"><img src="icons/outline/x-mark.svg" alt="" /></button>
+          </div>
+          <div class="sheet-body" id="sheetBody"></div>
+          <div class="sheet-actions" id="sheetActions"></div>
+        </div>
+        <div class="sidebar-sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+        <footer class="sidebar-footer">
+          <hr class="footer-divider" />
+          <button class="footer-action" data-action="security" type="button">Security</button>
+          <button class="footer-action" data-action="reset" type="button">Reset ID</button>
+          <button class="footer-action is-danger" data-action="leave" type="button">Leave</button>
+          <button class="footer-action" data-action="clear" type="button">Clear Data</button>
+        </footer>
+      </aside>
+
+      <main class="chat-panel" id="chatPanel">
+        <section class="right-brand">
+          <div class="right-brand-stack">
+            <img src="logo2.png" alt="" class="ghosty-logo" />
+            <div class="ghosty-wordmark">GhostyMsg</div>
+            <div class="ghosty-slogan">What happens here, disappears.</div>
+          </div>
+        </section>
+
+        <template id="chatDrawerTemplate">
+          <section class="chat-drawer" id="chatDrawer">
+            <div class="drawer-handle" id="drawerHandle"></div>
+
+            <div class="chat-view">
+              <header class="chat-header">
+                <button class="chat-back" type="button" aria-label="Back"><img src="icons/outline/arrow-left.svg" alt="" /></button>
+                <div class="chat-room-name">Room</div>
+
+                <!-- IMPORTANT: app.js replaces children of .chat-meta -->
+                <div class="chat-meta"></div>
+
+                <!-- pmInboxBtn removed (Whispers are accessed via banner + tapping usernames) -->
+              </header>
+
+
+              <section class="message-list"></section>
+
+              <form class="composer" autocomplete="off">
+                <input type="text" class="composer-input" placeholder="Type a message…" />
+                <button class="composer-send" type="button">Send</button>
+              </form>
+            </div>
+
+
+
+
+
+
+          </section>
+        </template>
+      </main>
+
+      <div id="toastContainer" class="toast-container"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.core.js"></script>
+  <script src="/js/app.ui.js"></script>
+  <script src="/js/app.crypto.js"></script>
+  <script src="/js/app.ws.js"></script>
+</body>
+</html>
